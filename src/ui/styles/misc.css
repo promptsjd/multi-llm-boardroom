@@ -1,0 +1,3 @@
+/* ── Misc utilities ── */
+.error { color: var(--error); font-size: 12px; padding: 8px 10px; background: rgba(212,49,119,0.1); border-radius: var(--radius); }
+.hidden { display: none; }

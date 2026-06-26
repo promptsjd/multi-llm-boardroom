@@ -1,0 +1,159 @@
+/* ── Judge entry (copy + paste wrapper) ── */
+.judge-entry {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.judge-entry-header { display: flex; flex-direction: column; gap: 3px; }
+.judge-entry-title { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+.judge-entry-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.judge-paste-area {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.judge-paste-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.4px;
+  text-transform: uppercase; color: var(--muted);
+}
+
+/* ── Judge result view ── */
+.judge-view { display: flex; flex-direction: column; gap: 14px; }
+
+.judge-raw {
+  font-size: 12px; color: var(--text); line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+
+/* Fallback: styled raw rendering when section headers aren't found */
+.judge-raw-note { display: flex; flex-direction: column; gap: 2px; }
+.judge-raw-body { display: flex; flex-direction: column; gap: 4px; }
+
+.judge-raw-header {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.7px;
+  text-transform: uppercase; color: var(--text);
+  margin-top: 12px; margin-bottom: 2px;
+  border-bottom: 1px solid var(--border); padding-bottom: 4px;
+}
+.judge-raw-header:first-child { margin-top: 0; }
+
+.judge-raw-para {
+  font-size: 12px; color: var(--text); line-height: 1.55;
+  margin: 0 0 4px;
+}
+
+.judge-raw-list {
+  margin: 0 0 8px; padding: 0; list-style: none;
+}
+.judge-raw-list li {
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+  padding: 3px 0 3px 14px; position: relative;
+}
+.judge-raw-list li::before {
+  content: "–"; position: absolute; left: 0;
+  font-size: 10px; color: var(--muted);
+}
+
+.judge-reading {
+  font-size: 13px; font-weight: 600; line-height: 1.45;
+  color: var(--text); margin: 0;
+}
+
+.judge-block { display: flex; flex-direction: column; gap: 8px; }
+
+.judge-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.7px;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: center; gap: 7px;
+}
+.judge-tag {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.4px;
+  text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--border); border-radius: 3px; padding: 1px 5px;
+}
+
+/* Verdict stamps */
+.judge-stamps { display: flex; gap: 8px; flex-wrap: wrap; }
+.judge-stamp {
+  flex: 1; min-width: 90px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+.judge-stamp-name {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; color: var(--muted);
+}
+.judge-stamp-verdict { font-size: 22px; font-weight: 800; margin-top: 3px; }
+.judge-stamp-conf { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.judge-go .judge-stamp-verdict    { color: #15803D; }
+.judge-pivot .judge-stamp-verdict { color: #A55408; }
+.judge-kill .judge-stamp-verdict  { color: #9F1239; }
+
+/* Agreements — quiet */
+.judge-quiet {
+  border: 1px dashed rgba(67,173,236,0.35);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+.judge-quiet ul { margin: 0; padding: 0; list-style: none; }
+.judge-quiet li {
+  font-size: 12px; color: var(--muted);
+  padding: 4px 0 4px 16px; position: relative;
+}
+.judge-quiet li::before {
+  content: "="; position: absolute; left: 0;
+  font-size: 10px; font-weight: 700; color: var(--muted);
+}
+
+/* Splits — loud, blue accent */
+.judge-crux {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 3px solid var(--secondary);
+  border-radius: var(--radius); padding: 12px 14px; margin-bottom: 8px;
+}
+.judge-crux:last-child { margin-bottom: 0; }
+.judge-crux-title {
+  font-size: 13px; font-weight: 700; margin: 0 0 10px;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.judge-crux-n {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+  color: var(--secondary); flex-shrink: 0;
+}
+.judge-poles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 360px) { .judge-poles { grid-template-columns: 1fr; gap: 8px; } }
+.judge-pole { border-top: 1px solid var(--border); padding-top: 8px; }
+.judge-pole-src {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.4px;
+  text-transform: uppercase; color: var(--secondary); margin-bottom: 3px;
+}
+.judge-pole p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.judge-resolve {
+  margin-top: 10px; font-size: 12px; line-height: 1.4;
+  background: rgba(67,173,236,0.1); border-radius: 4px; padding: 7px 10px;
+}
+.judge-resolve strong {
+  font-size: 10px; letter-spacing: 0.4px; text-transform: uppercase;
+  color: var(--secondary); margin-right: 6px;
+}
+
+/* Blind spot — loudest, hot pink bg */
+.judge-blind {
+  background: var(--accent); color: #fff;
+  border-radius: var(--radius); padding: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.judge-label-inv { color: rgba(255,255,255,0.8); }
+.judge-tag-inv { border-color: rgba(255,255,255,0.4); color: rgba(255,255,255,0.8); }
+.judge-blind p { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.45; }
+
+/* Resolve first */
+.judge-first {
+  border-top: 2px solid var(--text); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.judge-first p { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.4; }

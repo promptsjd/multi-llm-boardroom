@@ -1,0 +1,16 @@
+/*
+ * Panel stylesheet entry point.
+ * esbuild bundles all @imports into dist/panel.css.
+ *
+ * Add new component styles as a new partial file and @import it here.
+ * Order matters: variables must come first so all other files can reference them.
+ */
+@import './variables.css';
+@import './base.css';
+@import './forms.css';
+@import './buttons.css';
+@import './run.css';
+@import './transcript.css';
+@import './toast.css';
+@import './judge.css';
+@import './misc.css';

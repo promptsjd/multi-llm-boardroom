@@ -1,0 +1,70 @@
+/* ── Run screen header ── */
+.run-header {
+  background: rgba(67,173,236,0.16);
+  border: 1px solid rgba(67,173,236,0.38);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.run-header.complete { justify-content: space-between; align-items: center; }
+.turn-info { display: flex; flex-direction: column; gap: 2px; }
+.round-label { font-weight: 700; font-size: 14px; }
+.phase-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.model-info { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.model-name { font-weight: 600; }
+
+/* ── Position/outcome badges ── */
+.pos-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+  padding: 2px 7px; border-radius: 4px;
+}
+.pos-for { background: rgba(67,173,236,0.2); color: var(--secondary); }
+.pos-against { background: rgba(212,49,119,0.18); color: var(--accent); }
+.complete-label { font-weight: 700; font-size: 14px; }
+.outcome-badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+.outcome-badge.completed { background: rgba(67,173,236,0.2); color: var(--secondary); }
+.outcome-badge.conceded { background: rgba(212,49,119,0.18); color: var(--accent); }
+
+.copy-hint { font-size: 11px; color: var(--muted); margin-top: -4px; }
+
+/* ── Capture status ── */
+.capture-status {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+.capture-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--secondary); flex-shrink: 0;
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* ── Capture grid (one row per active advisor) ── */
+.capture-grid {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.capture-row {
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+/* ── Manual fallback ── */
+.manual-fallback {
+  border: 1px dashed rgba(67,173,236,0.3);
+  border-radius: var(--radius); padding: 10px 12px;
+}
+.manual-fallback summary {
+  font-size: 11px; color: var(--muted); cursor: pointer;
+  user-select: none; list-style: none;
+}
+.manual-fallback summary::-webkit-details-marker { display: none; }
+.manual-fallback summary::before { content: "▶ "; font-size: 9px; }
+.manual-fallback[open] summary::before { content: "▼ "; }
+.manual-fallback .field { margin-top: 10px; }
+.manual-fallback .btn-primary { margin-top: 8px; }

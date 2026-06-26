@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Judge — where the models split</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#EBEEF1;
+    --card:#FFFFFF;
+    --ink:#141C24;
+    --ink-soft:#46535E;
+    --quiet:#9AA6AF;
+    --quiet-line:#D6DCE1;
+    --split:#5B21B6;
+    --split-deep:#3C1486;
+    --split-wash:#EFE9FB;
+    --amber:#A55408;
+    --line:#CCD4DA;
+    --display:'Space Grotesk',sans-serif;
+    --mono:'Space Mono',monospace;
+    --body:'Inter',system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    padding:clamp(18px,5vw,64px) clamp(16px,5vw,40px) 64px;
+    background-image:linear-gradient(var(--quiet-line) 1px,transparent 1px);
+    background-size:100% 34px;
+    background-position:0 -1px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+
+  /* header */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--split);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(26px,6.4vw,42px);
+    line-height:1.08;
+    letter-spacing:-.02em;
+    margin:0 0 14px;
+  }
+  .decision{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    border-left:3px solid var(--line);
+    padding-left:12px;
+    margin-bottom:26px;
+  }
+  .reading{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(17px,3.6vw,21px);
+    line-height:1.35;
+    margin:0 0 40px;
+  }
+  .reading b{color:var(--split);font-weight:600;}
+
+  /* section label */
+  .lab{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin:0 0 4px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  .lab .tag{
+    font-size:10px;letter-spacing:.1em;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:2px 6px;
+    text-transform:uppercase;
+  }
+  .sub{font-size:13px;color:var(--ink-soft);margin:0 0 16px;}
+
+  section{margin-bottom:42px;}
+
+  /* verdict stamps */
+  .stamps{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+  .stamp{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:14px 16px;
+    min-width:150px;flex:1;
+  }
+  .stamp .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;}
+  .stamp .call{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.02em;margin-top:4px;}
+  .stamp .num{font-family:var(--mono);font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .stamp.kill .call{color:#9F1239;}
+  .stamp.pivot .call{color:var(--amber);}
+  .stamp.go .call{color:#15803D;}
+  .stamp-note{font-size:12px;color:var(--ink-soft);margin-top:12px;font-style:italic;}
+
+  /* agreement — deliberately quiet */
+  .quiet-block{
+    border:1px dashed var(--quiet-line);
+    border-radius:3px;
+    padding:16px 18px;
+    background:transparent;
+  }
+  .quiet-block ul{margin:0;padding:0;list-style:none;}
+  .quiet-block li{
+    font-size:13.5px;
+    color:var(--quiet);
+    padding:5px 0 5px 18px;
+    position:relative;
+  }
+  .quiet-block li::before{content:"=";position:absolute;left:0;font-family:var(--mono);color:var(--quiet);}
+
+  /* splits — loud, the core */
+  .crux{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--split);
+    border-radius:3px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .crux h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:16px;
+    margin:0 0 12px;
+  }
+  .crux h3 .n{font-family:var(--mono);color:var(--split);font-size:13px;margin-right:8px;}
+  .poles{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:520px){.poles{grid-template-columns:1fr;gap:8px;}}
+  .pole{border-top:1px solid var(--line);padding-top:8px;}
+  .pole .src{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--split-deep);margin-bottom:3px;}
+  .pole p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+  .resolve{
+    margin-top:12px;font-size:13px;
+    background:var(--split-wash);
+    border-radius:2px;padding:8px 10px;
+  }
+  .resolve b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--split-deep);}
+
+  .factflag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);border-radius:2px;padding:1px 6px;margin-left:8px;vertical-align:middle;}
+
+  /* blind spot — loudest thing on the page */
+  .blind{
+    background:var(--split);
+    color:#fff;
+    border-radius:4px;
+    padding:24px 22px;
+  }
+  .blind .lab{color:#fff;}
+  .blind .lab .tag{color:#E4D9FA;border-color:rgba(255,255,255,.4);}
+  .blind p{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(17px,3.8vw,21px);
+    line-height:1.34;
+    margin:10px 0 0;
+  }
+
+  /* resolve first */
+  .first{
+    border-top:2px solid var(--ink);
+    padding-top:16px;
+  }
+  .first .lab{color:var(--ink);}
+  .first p{font-family:var(--display);font-weight:600;font-size:clamp(16px,3.4vw,19px);margin:6px 0 0;}
+
+  footer{
+    margin-top:40px;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--quiet);
+    border-top:1px solid var(--quiet-line);
+    padding-top:14px;
+    line-height:1.7;
+  }
+  a.focusable:focus-visible{outline:2px solid var(--split);outline-offset:2px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">The Judge</div>
+  <h1>They both say no.<br>They don't agree on why.</h1>
+  <div class="decision">DECISION — Multi-LLM Boardroom: a Chrome extension for multi-model idea validation via managed copy-paste.</div>
+  <p class="reading">Two models, two rejections — but the gap between <b>PIVOT</b> and <b>KILL</b>, and one assumption neither of them stopped to check, is where the real decision lives.</p>
+
+  <section>
+    <div class="lab">Verdicts <span class="tag">kept separate</span></div>
+    <p class="sub">Shown apart, not blended. An averaged score would erase the most useful thing here — that they split.</p>
+    <div class="stamps">
+      <div class="stamp pivot">
+        <div class="who">ChatGPT</div>
+        <div class="call">PIVOT</div>
+        <div class="num">confidence 88</div>
+      </div>
+      <div class="stamp kill">
+        <div class="who">Claude</div>
+        <div class="call">KILL</div>
+        <div class="num">confidence 92</div>
+      </div>
+    </div>
+    <p class="stamp-note">One sees a salvageable niche. One calls it dead on arrival. That disagreement is a question, not a tie to be broken.</p>
+  </section>
+
+  <section>
+    <div class="lab">Where they agree <span class="tag">weak signal</span></div>
+    <p class="sub">Correlated models agree cheaply. Skim this; don't lean on it.</p>
+    <div class="quiet-block">
+      <ul>
+        <li>The copy-paste workflow is the core weakness</li>
+        <li>The market is crowded; rivals already remove more friction</li>
+        <li>Near-zero technical moat</li>
+        <li>Monetization is weak</li>
+        <li>The structured-synthesis layer is the one genuinely valuable piece</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="lab">Where they split <span class="tag">the core</span></div>
+    <p class="sub">Each row is a real fork, with both sides and what would settle it.</p>
+
+    <div class="crux">
+      <h3><span class="n">01</span>Salvageable, or dead?</h3>
+      <div class="poles">
+        <div class="pole"><div class="src">ChatGPT · pivot</div><p>A niche that specifically values "no API, no subscription, use existing free accounts" could exist and be worth chasing.</p></div>
+        <div class="pole"><div class="src">Claude · kill</div><p>Strictly inferior to one-click rivals; no niche rescues an 8-step workflow. Don't build it.</p></div>
+      </div>
+      <div class="resolve"><b>To resolve</b> &nbsp;Find one real group that prefers manual/no-API enough to switch. If none exists, Claude wins.</div>
+    </div>
+
+    <div class="crux">
+      <h3><span class="n">02</span>Is "no API key" a differentiator?</h3>
+      <div class="poles">
+        <div class="pole"><div class="src">ChatGPT</div><p>The free-account market is underserved — a genuine cost advantage to build on.</p></div>
+        <div class="pole"><div class="src">Claude</div><p>No-API is table stakes; most rivals already require none. It's baseline, not a wedge.</p></div>
+      </div>
+      <div class="resolve"><b>To resolve</b> &nbsp;Do target users name no-API as a reason they'd switch, or just expect it?</div>
+    </div>
+
+    <div class="crux">
+      <h3><span class="n">03</span>Different rivals named <span class="factflag">verify yourself</span></h3>
+      <div class="poles">
+        <div class="pole"><div class="src">ChatGPT found</div><p>CrowdAI, PromptQuorum, Talkory, x47, Jumbck.</p></div>
+        <div class="pole"><div class="src">Claude found</div><p>Panelize, ChatHub, MultAI, Tab Council, Perplexity Model Council.</p></div>
+      </div>
+      <div class="resolve"><b>To resolve</b> &nbsp;Almost no overlap means at least some are wrong or vaporware. Open each one before trusting "the market is saturated."</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="blind">
+      <div class="lab">What neither questioned <span class="tag">blind spot</span></div>
+      <p>Both assumed the analysis has value <i>if executed well</i>. Neither asked whether people actually want documented decision rigor at all — or just a fast gut-check that says "you're probably right." The entire pivot rests on that unchecked assumption.</p>
+    </div>
+  </section>
+
+  <section class="first">
+    <div class="lab">Resolve first</div>
+    <p>Do real users act on rigor, or do they only want reassurance? Until that's answered, every other question is premature.</p>
+  </section>
+
+  <footer>
+    Synthesized from 2 model responses · confidence numbers are uncalibrated and not comparable across models · this view highlights divergence by design — agreement is greyed because correlated models agree cheaply.
+  </footer>
+
+</div>
+</body>
+</html>

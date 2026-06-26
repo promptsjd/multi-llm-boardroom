@@ -1,0 +1,15 @@
+/* Design tokens — change colours, spacing, or radius here only. */
+:root {
+  /* 60:30:10 palette */
+  --bg: #C8D0B3;                    /* 60% primary — sage green */
+  --surface: #dde5c8;               /* 60% zone — lighter sage for cards */
+  --border: rgba(67,173,236,0.28);  /* 30% secondary as border tint */
+  --text: #1c2817;                  /* near-black with green undertone */
+  --muted: #5c6e4e;                 /* mid olive for secondary text */
+  --secondary: #43ADEC;             /* 30% — sky blue */
+  --accent: #D43177;                /* 10% — hot pink */
+  --for: #43ADEC;
+  --against: #D43177;
+  --error: #D43177;
+  --radius: 8px;
+}
